@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%-include("partials/head.ejs")%>
+    <link href="/css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <%-include("partials/nav.ejs")%>
+    <main class="container py-4 home-main">
+      <h2 class="page-subtitle">Character of the Hour</h2>
+      <div class="card character-card">
+        <img
+          src="<%= character.image %>"
+          class="card-img-top"
+          alt="<%= character.name %>"
+        />
+        <div class="card-body">
+          <h2 class="card-title h4"><%= character.name %></h2>
+          <p class="card-text mb-1">
+            <strong>Status:</strong> <%= character.status %>
+          </p>
+          <p class="card-text mb-0">
+            <strong>Species:</strong> <%= character.species %>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer-sponsor">
+      <p>Sponsor of the Day: <%= user.firstName %> <%= user.lastName %> (<%= user.email %>)</p>
+    </footer>
+  </body>
+</html>

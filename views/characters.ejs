@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%-include("partials/head.ejs")%>
+    <link href="/css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <%-include("partials/nav.ejs")%>
+
+    <h1 class="page-subtitle">All Characters (Page <%= page %> of <%= totalPages %>)</h1>
+    <main class="container py-4 characters-main">
+      <div class="pagination-wrap">
+        <% if (page > 1) { %>
+          <a class="pagination-btn" href="/characters?page=<%= page - 1 %>">Previous</a>
+        <% } %>
+        <span class="pagination-current">Page <%= page %> of <%= totalPages %></span>
+        <% if (page < totalPages) { %>
+          <a class="pagination-btn" href="/characters?page=<%= page + 1 %>">Next</a>
+        <% } %>
+      </div>
+
+      <div class="characters-grid">
+        <% characters.forEach((character) => { %>
+          <div class="card character-card">
+            <img
+              src="<%= character.image %>"
+              class="card-img-top"
+              alt="<%= character.name %>"
+            />
+            <div class="card-body">
+              <h2 class="card-title h4"><%= character.name %></h2>
+              <p class="card-text mb-1">
+                <strong>Status:</strong> <%= character.status %>
+              </p>
+              <p class="card-text mb-0">
+                <strong>Species:</strong> <%= character.species %>
+              </p>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+
+      <div class="pagination-wrap">
+        <% if (page > 1) { %>
+          <a class="pagination-btn" href="/characters?page=<%= page - 1 %>">Previous</a>
+        <% } %>
+        <span class="pagination-current">Page <%= page %> of <%= totalPages %></span>
+        <% if (page < totalPages) { %>
+          <a class="pagination-btn" href="/characters?page=<%= page + 1 %>">Next</a>
+        <% } %>
+      </div>
+    </main> 
+  </body>
+</html>

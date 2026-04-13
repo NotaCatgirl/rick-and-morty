@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%-include("partials/head.ejs")%>
+    <link href="/css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <%-include("partials/nav.ejs")%>
+
+    <main class="container py-4 home-main">
+      <h1 class="page-subtitle">All Locations (Page <%= page %> of <%= totalPages %>)</h1>
+
+      <div class="pagination-wrap">
+        <% if (page > 1) { %>
+          <a class="pagination-btn" href="/locations?page=<%= page - 1 %>">Previous</a>
+        <% } %>
+        <span class="pagination-current">Page <%= page %> of <%= totalPages %></span>
+        <% if (page < totalPages) { %>
+          <a class="pagination-btn" href="/locations?page=<%= page + 1 %>">Next</a>
+        <% } %>
+      </div>
+
+      <table class="locations-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Dimension</th>
+            <th>Residents</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% locations.forEach((location) => { %>
+            <tr>
+              <td><%= location.name %></td>
+              <td><%= location.type %></td>
+              <td><%= location.dimension %></td>
+              <td><%= location.residents.length %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <div class="pagination-wrap">
+        <% if (page > 1) { %>
+          <a class="pagination-btn" href="/locations?page=<%= page - 1 %>">Previous</a>
+        <% } %>
+        <span class="pagination-current">Page <%= page %> of <%= totalPages %></span>
+        <% if (page < totalPages) { %>
+          <a class="pagination-btn" href="/locations?page=<%= page + 1 %>">Next</a>
+        <% } %>
+      </div>
+    </main>
+  </body>
+</html>
